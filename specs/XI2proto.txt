@@ -1044,7 +1044,12 @@ The following classes may occur only once: ButtonClass, KeyClass
     mode
         Relative or Absolute.
     value
-        Last published axis value (if mode is absolute).
+        For an absolute valuator, the last published axis value. For a
+        relative valuator referred to by a ScrollClass, the current
+        cumulative value of that scrolling valuator, in the same coordinate
+        space as DeviceEvent axisvalues for the valuator. The value is sampled
+        when the reply or DeviceChangedEvent is generated and may be rebased
+        by the server. For all other relative valuators, value is undefined.
 
 An axis in Relative mode may specify min and max as a hint to the
 client. If no min and max information is available, both must be 0.

@@ -81,4 +81,10 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 /* Window frame attributes */
 /* Use xp_frame_attr_enum from <Xplugin.h> */
 
+/* Limits for X_AppleWMFrameDrawWithIcon, so that the request fits the core
+ * 16-bit length field. The server returns BadValue above them.
+ */
+#define AppleWMFrameIconMaxSize		64	/* icon width and height */
+#define AppleWMFrameTitleMaxLength	4096	/* title_length in bytes */
+
 #endif /* _APPLEWMCONST_H_ */

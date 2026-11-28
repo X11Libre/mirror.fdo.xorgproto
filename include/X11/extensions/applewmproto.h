@@ -35,7 +35,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define APPLEWMNAME "Apple-WM"
 
 #define APPLE_WM_MAJOR_VERSION	1	/* current version numbers */
-#define APPLE_WM_MINOR_VERSION	3
+#define APPLE_WM_MINOR_VERSION	5
 #define APPLE_WM_PATCH_VERSION	0
 
 #define X_AppleWMQueryVersion		0
@@ -52,6 +52,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define X_AppleWMSetWindowMenu		11
 #define X_AppleWMSendPSN		12
 #define X_AppleWMAttachTransient	13
+#define X_AppleWMFrameDrawWithIcon	14
 
 /* For the purpose of the structure definitions in this file,
 we must redefine the following types in terms of Xmd.h's types, which may
@@ -275,6 +276,35 @@ typedef struct _AppleWMFrameDraw {
     CARD32	title_length;
 } xAppleWMFrameDrawReq;
 #define sz_xAppleWMFrameDrawReq	36
+
+/* Followed by icon_width * icon_height CARD32 premultiplied sRGB pixels
+ * (0xAARRGGBB, host byte order, rows top first), then title_length bytes of
+ * UTF-8 title padded to a multiple of 4. The request length must match exactly.
+ * Width and height 0 draw no icon; FrameDraw draws the X11 logo. A server that
+ * has this request reports minor version 5 only when it can draw the icon;
+ * otherwise it reports 3 and draws the logo.
+ */
+typedef struct _AppleWMFrameDrawWithIcon {
+    CARD8	reqType;		/* always WMReqCode */
+    CARD8	wmReqType;		/* always X_AppleWMFrameDrawWithIcon */
+    CARD16	length;
+    CARD32	screen;
+    CARD32	window;
+    CARD16	frame_class;
+    CARD16	frame_attr;
+    CARD16	ix;
+    CARD16	iy;
+    CARD16	iw;
+    CARD16	ih;
+    CARD16	ox;
+    CARD16	oy;
+    CARD16	ow;
+    CARD16	oh;
+    CARD32	title_length;
+    CARD16	icon_width;
+    CARD16	icon_height;
+} xAppleWMFrameDrawWithIconReq;
+#define sz_xAppleWMFrameDrawWithIconReq	40
 
 /* restore these definitions back to the typedefs in X.h */
 #undef Window

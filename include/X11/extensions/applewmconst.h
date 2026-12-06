@@ -50,6 +50,9 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define AppleWMWindowMenuNotify		10
 #define AppleWMNextWindow		11
 #define AppleWMPreviousWindow		12
+/* The user reopened the application, for example with a click on its Dock icon. A server that sends it leaves the
+   reopen to the client that selects ControllerNotify events. Older servers do not send it. */
+#define AppleWMReopenApplication	13
 
 /* "Kinds" of ActivationNotify events */
 #define AppleWMIsActive			0

@@ -54,6 +54,11 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 /* The user reopened the application, for example with a click on its Dock icon. A server that sends it leaves the
    reopen to the client that selects ControllerNotify events. Older servers do not send it. */
 #define AppleWMReopenApplication	13
+/* The user answered the alert of X_AppleWMOfferForceQuit. arg is the window of the offer. Accepted means the user
+   chose to force the application to quit. Declined means the alert ended without that choice: the user chose to wait,
+   the alert timed out, or Xquartz showed another alert already. */
+#define AppleWMForceQuitAccepted	14
+#define AppleWMForceQuitDeclined	15
 
 /* "Kinds" of ActivationNotify events */
 #define AppleWMIsActive			0	/* Xquartz became the active application */
@@ -99,5 +104,15 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define AppleWMAttentionNone		0	/* End the open Dock request */
 #define AppleWMAttentionInformational	1	/* The Dock icon bounces once */
 #define AppleWMAttentionCritical	2	/* The Dock icon bounces until the user activates Xquartz */
+
+/* Flags for X_AppleWMOfferForceQuit */
+#define AppleWMForceQuitLocal		(1L << 0)	/* The client stops the process itself after the user accepts */
+
+/* Seconds that the client waits for the process to quit after SIGTERM, before it sends SIGKILL. The alert shows
+   them. */
+#define AppleWMForceQuitTermGrace	5
+
+/* The longest title of an offer, in bytes. */
+#define AppleWMForceQuitTitleMaxLength	1024
 
 #endif /* _APPLEWMCONST_H_ */

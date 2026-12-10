@@ -57,6 +57,8 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define X_AppleWMAttachTransient	13
 #define X_AppleWMFrameDrawWithIcon	14
 #define X_AppleWMSetUserAttention	15
+#define X_AppleWMOfferForceQuit		16
+#define X_AppleWMCancelForceQuit	17
 
 /* For the purpose of the structure definitions in this file,
 we must redefine the following types in terms of Xmd.h's types, which may
@@ -225,6 +227,36 @@ typedef struct _AppleWMSetUserAttention {
     CARD32	level;			/* AppleWMAttentionNone, AppleWMAttentionInformational or AppleWMAttentionCritical */
 } xAppleWMSetUserAttentionReq;
 #define sz_xAppleWMSetUserAttentionReq 8
+
+/* Asks Xquartz to show an alert that offers to force the application that owns window to quit. Followed by
+ * title_length bytes of UTF-8 title padded to a multiple of 4. The server returns BadValue for a title longer than
+ * AppleWMForceQuitTitleMaxLength or for flags it does not know. The alert shows the title. flags has
+ * AppleWMForceQuitLocal when the client stops the process after the user accepts, and the alert then says so.
+ *
+ * Xquartz shows one alert at a time. Every offer ends with one AppleWMForceQuitAccepted or AppleWMForceQuitDeclined
+ * ControllerNotify event, unless the client cancels it. The server sends the event to every client that selects
+ * AppleWMControllerNotifyMask. Xquartz closes the alert when the client that sent the offer closes its connection.
+ */
+typedef struct _AppleWMOfferForceQuit {
+    CARD8	reqType;		/* always WMReqCode */
+    CARD8	wmReqType;		/* always X_AppleWMOfferForceQuit */
+    CARD16	length;
+    CARD32	window;
+    CARD32	flags;			/* AppleWMForceQuit* bits */
+    CARD32	title_length;
+} xAppleWMOfferForceQuitReq;
+#define sz_xAppleWMOfferForceQuitReq	16
+
+/* Closes the alert of this client for window, if it shows one. A window of 0 closes the alert of this client for any
+ * window. A closed offer gets no event. The request has no effect on the alert of another client.
+ */
+typedef struct _AppleWMCancelForceQuit {
+    CARD8	reqType;		/* always WMReqCode */
+    CARD8	wmReqType;		/* always X_AppleWMCancelForceQuit */
+    CARD16	length;
+    CARD32	window;
+} xAppleWMCancelForceQuitReq;
+#define sz_xAppleWMCancelForceQuitReq	8
 
 /* In the frame requests, ix, iy, iw and ih give the inner (client) rectangle and ox, oy, ow and oh give the outer
  * (frame) rectangle, in root window coordinates. frame_class, frame_rect and frame_attr take the xp_frame_class_enum,

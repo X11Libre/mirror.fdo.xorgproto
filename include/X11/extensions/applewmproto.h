@@ -56,6 +56,7 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define X_AppleWMSendPSN		12
 #define X_AppleWMAttachTransient	13
 #define X_AppleWMFrameDrawWithIcon	14
+#define X_AppleWMSetUserAttention	15
 
 /* For the purpose of the structure definitions in this file,
 we must redefine the following types in terms of Xmd.h's types, which may
@@ -212,6 +213,19 @@ typedef struct _AppleWMSetCanQuit {
 } xAppleWMSetCanQuitReq;
 #define sz_xAppleWMSetCanQuitReq 8
 
+/* Asks Xquartz to bounce its Dock icon, or withdraws the request. A level above 0 starts a new Dock request and ends
+ * the open one. Level 0 ends the open request. The server returns BadValue for a level above
+ * AppleWMAttentionCritical. A request has no effect while Xquartz is the active application. Xquartz ends the request
+ * when the user activates it, and when the client that sent the last level above 0 closes its connection.
+ */
+typedef struct _AppleWMSetUserAttention {
+    CARD8	reqType;		/* always WMReqCode */
+    CARD8	wmReqType;		/* always X_AppleWMSetUserAttention */
+    CARD16	length;
+    CARD32	level;			/* AppleWMAttentionNone, AppleWMAttentionInformational or AppleWMAttentionCritical */
+} xAppleWMSetUserAttentionReq;
+#define sz_xAppleWMSetUserAttentionReq 8
+
 /* In the frame requests, ix, iy, iw and ih give the inner (client) rectangle and ox, oy, ow and oh give the outer
  * (frame) rectangle, in root window coordinates. frame_class, frame_rect and frame_attr take the xp_frame_class_enum,
  * xp_frame_rect_enum and xp_frame_attr_enum values from <Xplugin.h>.
@@ -312,8 +326,8 @@ typedef struct _AppleWMFrameDraw {
  * (0xAARRGGBB, host byte order, rows top first), then title_length bytes of
  * UTF-8 title padded to a multiple of 4. The request length must match exactly.
  * Width and height 0 draw no icon; FrameDraw draws the X11 logo. A server that
- * has this request reports minor version 5 only when it can draw the icon;
- * otherwise it reports 3 and draws the logo.
+ * has this request reports minor version 5. It draws the X11 logo when it
+ * cannot draw the icon.
  */
 typedef struct _AppleWMFrameDrawWithIcon {
     CARD8	reqType;		/* always WMReqCode */

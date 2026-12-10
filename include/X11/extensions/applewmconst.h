@@ -92,4 +92,12 @@ SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 #define AppleWMFrameIconMaxSize		64	/* icon width and height */
 #define AppleWMFrameTitleMaxLength	4096	/* title_length in bytes */
 
+/* Levels for X_AppleWMSetUserAttention. A client that tracks several windows sends the highest level of all windows. It
+ * sends a level above 0 for a new request or a rise of the level. When the level falls and no new request happened,
+ * it sends AppleWMAttentionNone.
+ */
+#define AppleWMAttentionNone		0	/* End the open Dock request */
+#define AppleWMAttentionInformational	1	/* The Dock icon bounces once */
+#define AppleWMAttentionCritical	2	/* The Dock icon bounces until the user activates Xquartz */
+
 #endif /* _APPLEWMCONST_H_ */
